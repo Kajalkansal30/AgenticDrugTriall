@@ -1,0 +1,163 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: agentictrial_redis
+    restart: unless-stopped
+    ports:
+      - "6385:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: agentictrial_qdrant
+    restart: unless-stopped
+    ports:
+      - "6340:6333"
+      - "6341:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    environment:
+      - QDRANT__SERVICE__GRPC_PORT=6334
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/localhost/6333' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+
+  neo4j:
+    image: neo4j:5.12-community
+    container_name: agentictrial_neo4j
+    restart: unless-stopped
+    ports:
+      - "7480:7474"
+      - "7690:7687"
+    environment:
+      - NEO4J_AUTH=${NEO4J_AUTH:-neo4j/changeme}
+      - NEO4J_PLUGINS=["apoc"]
+      - NEO4J_dbms_security_procedures_unrestricted=apoc.*
+      - NEO4J_server_memory_heap_initial__size=256m
+      - NEO4J_server_memory_heap_max__size=512m
+      - NEO4J_server_memory_pagecache_size=128m
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:7474 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: agentictrial_backend
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - DATABASE_URL=${DATABASE_URL:?DATABASE_URL is required}
+      - NEO4J_URI=bolt://localhost:7690
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD:-changeme}
+      - OLLAMA_URL=http://localhost:11434
+      - OLLAMA_MODEL=qwen2.5:14b
+      - OLLAMA_EMBED_MODEL=nomic-embed-text
+      - REDIS_URL=redis://localhost:6385/0
+      - QDRANT_URL=http://localhost:6340
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=.
+      - PORT=8301
+      - ANYIO_DEFAULT_THREAD_LIMITER=4
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - ./forms:/app/forms
+      - ./uploads:/app/uploads
+    depends_on:
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8301/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  node-backend:
+    build:
+      context: ./node-backend
+      dockerfile: Dockerfile
+    container_name: agentictrial_node_backend
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - NODE_ENV=production
+      - PORT=4500
+      - DATABASE_URL=${NODE_DATABASE_URL:-${DATABASE_URL:?DATABASE_URL is required}}
+      - JWT_SECRET=${JWT_SECRET:?JWT_SECRET is required}
+      - PYTHON_BACKEND_URL=http://localhost:8301
+      - CORS_ORIGINS=http://localhost:3200,https://ai.veersalabs.com
+    volumes:
+      - ./node-backend/uploads:/app/uploads
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:4500/api/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=https://ai.veersalabs.com/agentictrial-be
+    container_name: agentictrial_frontend
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - VITE_API_URL=https://ai.veersalabs.com/agentictrial-be
+      - CHOKIDAR_USEPOLLING=true
+    depends_on:
+      - node-backend
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+
+volumes:
+  redis_data:
+  qdrant_data:
+  neo4j_data:
+  neo4j_logs:
+
+networks:
+  default:
+    name: agentictrial_network

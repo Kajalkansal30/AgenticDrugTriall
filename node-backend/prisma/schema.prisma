@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  CRA
+  DATA_MANAGER
+  MEDICAL_MONITOR
+  PRINCIPAL_INVESTIGATOR
+  REGULATORY_AFFAIRS
+  SITE_COORDINATOR
+  COMPLIANCE_OFFICER
+  SYSTEM_ADMIN
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique
+  passwordHash String    @map("password_hash")
+  email        String?
+  fullName     String?   @map("full_name")
+  role         UserRole  @default(CRA)
+  status       String    @default("active")
+  lastLogin    DateTime? @map("last_login")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@index([username])
+  @@index([role])
+  @@map("agentic_users")
+}
+
+model AgenticTrial {
+  id            Int      @id @default(autoincrement())
+  trialId       String   @unique @map("trial_id")
+  protocolTitle String?  @map("protocol_title")
+  phase         String?
+  indication    String?
+  drugName      String?  @map("drug_name")
+  status        String?  @default("created")
+  protocolData  Json?    @map("protocol_data")
+  criteria      Json?
+  createdBy     String?  @map("created_by")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @default(now()) @map("updated_at")
+
+  @@map("agentic_trials")
+}
+
+model AgentDecisionLog {
+  id           Int      @id @default(autoincrement())
+  trialId      Int?     @map("trial_id")
+  agentName    String   @map("agent_name")
+  eventType    String?  @map("event_type")
+  inputSummary String?  @map("input_summary")
+  reasoning    String?
+  confidence   Float?
+  action       String?
+  outputData   Json?    @map("output_data")
+  modelVersion String?  @map("model_version")
+  promptHash   String?  @map("prompt_hash")
+  durationMs   Int?     @map("duration_ms")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([agentName])
+  @@index([trialId])
+  @@index([createdAt])
+  @@map("agent_decision_logs")
+}
+
+model ApprovalGate {
+  id             Int       @id @default(autoincrement())
+  trialId        Int?      @map("trial_id")
+  agentName      String    @map("agent_name")
+  gateType       String?   @map("gate_type")
+  status         String    @default("pending")
+  requiredRole   String?   @map("required_role")
+  evidence       Json?
+  reasoning      String?
+  confidence     Float?
+  resolvedBy     String?   @map("resolved_by")
+  resolutionNote String?   @map("resolution_note")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  resolvedAt     DateTime? @map("resolved_at")
+
+  @@index([status])
+  @@index([trialId])
+  @@map("approval_gates")
+}
+
+model EventLog {
+  id          Int      @id @default(autoincrement())
+  eventId     String   @unique @map("event_id")
+  eventType   String   @map("event_type")
+  sourceAgent String?  @map("source_agent")
+  trialId     Int?     @map("trial_id")
+  payload     Json?
+  confidence  Float?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([eventType])
+  @@index([createdAt])
+  @@map("event_logs")
+}
+
+model AuditEntry {
+  id           Int      @id @default(autoincrement())
+  timestamp    DateTime @default(now())
+  agent        String?
+  action       String?
+  targetType   String?  @map("target_type")
+  targetId     String?  @map("target_id")
+  status       String?
+  details      Json?
+  inputHash    String?  @map("input_hash")
+  outputHash   String?  @map("output_hash")
+  entryHash    String?  @map("entry_hash")
+  previousHash String?  @map("previous_hash")
+
+  @@index([agent])
+  @@index([timestamp])
+  @@map("agentic_audit_trail")
+}

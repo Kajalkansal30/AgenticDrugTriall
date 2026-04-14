@@ -1,0 +1,26 @@
+patient_id,age,gender,diagnosis,icd_code,hemoglobin,creatinine,wbc,platelet_count,egfr,bmi,smoker,prior_therapy,comorbidities
+PT001,54,Male,Non-Small Cell Lung Cancer,C34.1,13.2,0.9,7800,245000,92,26.1,Former,Carboplatin/Pemetrexed,"Hypertension, Type 2 Diabetes"
+PT002,67,Female,Breast Cancer,C50.9,11.8,1.1,6200,198000,78,23.4,Never,Tamoxifen,Hypertension
+PT003,45,Male,Colorectal Cancer,C18.9,14.1,0.8,8100,312000,105,28.9,Current,None,None
+PT004,72,Female,Pancreatic Cancer,C25.0,10.5,1.4,9200,156000,62,20.1,Never,Gemcitabine,Chronic Kidney Disease Stage 2
+PT005,58,Male,Melanoma,C43.9,15.0,1.0,5900,278000,88,25.7,Never,Pembrolizumab,None
+PT006,63,Female,Ovarian Cancer,C56,11.2,0.9,7100,201000,85,24.3,Never,Paclitaxel/Carboplatin,"Hypothyroidism, Osteoporosis"
+PT007,41,Male,Glioblastoma,C71.9,14.8,0.7,6800,289000,112,27.5,Never,Temozolomide,None
+PT008,69,Female,Non-Small Cell Lung Cancer,C34.9,12.1,1.2,8900,175000,71,22.8,Former,Nivolumab,"COPD, Hypertension"
+PT009,55,Male,Prostate Cancer,C61,13.9,1.0,6500,234000,90,29.2,Never,Enzalutamide,Type 2 Diabetes
+PT010,48,Female,Triple-Negative Breast Cancer,C50.4,12.8,0.8,7400,267000,98,26.0,Never,Doxorubicin/Cyclophosphamide,None
+PT011,35,Male,Acute Myeloid Leukemia,C92.0,8.2,0.6,42000,45000,115,22.3,Never,None,"Hepatitis B (resolved)"
+PT012,61,Female,Hepatocellular Carcinoma,C22.0,10.9,1.3,5800,125000,68,31.2,Former,Sorafenib,"Cirrhosis, Hepatitis C, Type 2 Diabetes"
+PT013,29,Female,Hodgkin Lymphoma,C81.1,11.5,0.7,9800,310000,120,21.8,Never,ABVD,None
+PT014,77,Male,Bladder Cancer,C67.9,12.4,1.8,7200,180000,42,27.6,Former,BCG Intravesical,"CKD Stage 3, Atrial Fibrillation"
+PT015,50,Male,Renal Cell Carcinoma,C64,14.5,1.1,6100,220000,82,30.5,Never,Sunitinib,Hypertension
+PT016,43,Female,Cervical Cancer,C53.9,13.0,0.8,7900,265000,102,24.7,Never,Cisplatin/Radiation,HPV Positive
+PT017,66,Male,Non-Small Cell Lung Cancer,C34.2,11.0,1.0,11200,198000,80,19.5,Current,None,"COPD, Coronary Artery Disease"
+PT018,52,Female,Endometrial Cancer,C54.1,12.6,0.9,6800,240000,95,35.8,Never,None,"Obesity, Type 2 Diabetes, PCOS"
+PT019,38,Male,Testicular Cancer,C62.9,15.2,0.9,7100,295000,110,25.0,Never,BEP Regimen,None
+PT020,71,Female,Multiple Myeloma,C90.0,9.1,2.1,4200,98000,35,23.1,Never,Lenalidomide/Dexamethasone,"CKD Stage 3b, Anemia, Osteoporosis"
+PT021,59,Male,Gastric Cancer,C16.9,11.8,1.0,8400,210000,88,26.8,Former,FOLFOX,"H. pylori (treated), Peptic Ulcer Disease"
+PT022,44,Female,Sarcoma,C49.9,13.5,0.7,6900,275000,108,23.9,Never,Doxorubicin/Ifosfamide,None
+PT023,68,Male,Head and Neck Cancer,C10.9,12.0,1.2,8800,195000,72,28.4,Current,Cetuximab/Radiation,"Hypertension, Alcoholic Liver Disease"
+PT024,33,Female,Thyroid Cancer,C73,13.8,0.6,5500,310000,118,22.0,Never,Radioactive Iodine,Hashimoto Thyroiditis
+PT025,75,Male,Chronic Lymphocytic Leukemia,C91.1,10.2,1.5,85000,110000,55,25.3,Never,Ibrutinib,"Autoimmune Hemolytic Anemia, Hypertension"

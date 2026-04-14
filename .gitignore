@@ -1,0 +1,63 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# Environment files
+.env
+.env.*
+!.env.example
+.env.local
+.env.production
+
+# Secrets and credentials
+*.pem
+*.key
+*.crt
+credentials.json
+*-credentials.json
+service-account*.json
+secrets.yaml
+secrets.yml
+
+# Build outputs
+frontend/build/
+frontend/dist/
+*.egg-info/
+
+# Uploads and runtime data
+uploads/
+Pdfs/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+logs/
+
+# Python
+*.egg
+dist/
+build/
+.eggs/
+
+# Docker volumes (runtime)
+ollama_data/
+
+# Misc
+.cursor/
+*.bak
+*.tmp
