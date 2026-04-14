@@ -1,4 +1,15 @@
+**Video Link**: https://drive.google.com/file/d/1UP521gYaity8OquboGZI-J5ukGZTlSPv/view?usp=sharing
+
+**Deployed Web Url**: https://ai.veersalabs.com/agentictrial/
+
+**Test PDF**: DNDi-Clinical-Trial-Protocol-BENDITA-V5.pdf in code file.
+
+**PitchDeck**: https://docs.google.com/presentation/d/1Bxr-jVAUAeO404aNorcyMgtn8MrwRtMokQnv714J4mc/edit?usp=sharing
+
 # Clinical Trial Automation Platform
+
+<img width="1376" height="768" alt="image" src="https://github.com/user-attachments/assets/03af0800-d226-4406-b37d-979b0600dae9" />
+
 
 **What if setting up a clinical trial took minutes instead of months?**
 
@@ -282,54 +293,6 @@ If a real data source is unavailable, the system falls back to synthetic data so
 
 ---
 
-## Getting Started
-
-### What you'll need
-
-- **Docker & Docker Compose**
-- **An NVIDIA GPU** with CUDA 12.4+ drivers (for running the AI models)
-- **Ollama** installed on your machine
-- **A PostgreSQL database** (set the connection string in your `.env` file)
-
-### Setup
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/veersatech/hackathon-XeroLatency-2.0.git
-cd hackathon-XeroLatency-2.0
-
-# 2. Set up your environment
-cp .env.example .env
-# Open .env and fill in your database URL, Neo4j password, etc.
-
-# 3. Download the AI models (this might take a while the first time)
-ollama pull qwen2.5:14b
-ollama pull nomic-embed-text
-
-# 4. Start everything
-docker compose up -d
-```
-
-### Once it's running
-
-| What | Where to find it |
-|------|-----------------|
-| **The app** | http://localhost:3200/agentictrial/ |
-| **Node API** | http://localhost:4500 |
-| **Python API** | http://localhost:8301 |
-| **Neo4j browser** | http://localhost:7480 |
-| **Vector search** | http://localhost:6340 |
-
-### Your first trial
-
-1. Open the app and log in.
-2. Click **"New Trial"** and upload a protocol PDF.
-3. Watch the agents work in real-time — status updates stream in as each agent finishes.
-4. Review what the agents produced and approve or flag anything that needs attention.
-5. Export the completed trial setup — FDA forms, patient lists, safety reports, and audit logs.
-
----
-
 ## Who Is This For?
 
 - **Pharma companies** running clinical trials at any phase (I through IV)
@@ -354,3 +317,4 @@ docker compose up -d
 ---
 
 *One upload. A few minutes. Your trial is ready.*
+
